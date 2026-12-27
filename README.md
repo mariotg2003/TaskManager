@@ -13,13 +13,16 @@ Tablero Kanban (READY → DEV → TEST → DONE) para gestionar las tareas de ca
 - **Almacenamiento local**: persistencia automática, agrupada por mes.
 - **JSON**: importar/exportar las tareas de un mes.
 
-## Estructura
+## Estructura del proyecto
 
 ```text
 index.html                 Punto de entrada de la web
 vite.config.js             Configuración de Vite
+package.json               Comandos y dependencias
+package-lock.json          Versiones para npm
 Iniciar TaskManager.vbs    Lanzador de escritorio sin consola
 Iniciar TaskManager.cmd    Lanzador alternativo para Windows
+public/                    Recursos estáticos
 src/
   main.jsx                 Arranque de React
   App.jsx                  Tablero, controles e importación/exportación
@@ -38,9 +41,12 @@ src/
     styles.css             Estilos de la aplicación
 scripts/                   Lanzadores anteriores de la web local
 tareas/                    Ejemplos de JSON mensuales
+tests/                     Pruebas automatizadas
 ```
 
 Para modificar la interfaz, empieza por `src/App.jsx` o el componente correspondiente en `src/components/`; los estilos están en `src/styles/styles.css`. El estado por mes se gestiona en `src/hooks/useTareas.js` y el formato de los datos en `src/lib/storage.js`. La configuración de la ventana de escritorio está en `src/desktop.cjs`.
+
+El proyecto conserva también archivos de pnpm existentes; los comandos de esta guía y los lanzadores utilizan npm.
 
 ## Pasos para ejecutarlo
 
@@ -48,6 +54,7 @@ Para modificar la interfaz, empieza por `src/App.jsx` o el componente correspond
 2. `npm install`
 3. `npm run dev` y abre la URL que indica (normalmente <http://localhost:5173>).
 4. `npm run build` genera la versión de producción en `dist/` (`npm run preview` para probarla).
+5. `npm test` ejecuta las pruebas automatizadas.
 
 Los comandos web siguen generando la misma versión para publicar. La aplicación de escritorio también utiliza `dist/`, pero con rutas relativas; ejecuta `npm run build` antes de publicar la web.
 

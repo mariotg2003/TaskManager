@@ -12,6 +12,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test",
     "desktop:build": "vite build --base=./",
     "desktop": "npm run desktop:build && electron .",
     "postinstall": "node node_modules/electron/install.js"

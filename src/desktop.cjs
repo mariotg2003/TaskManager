@@ -39,6 +39,7 @@ function crearVentana() {
     },
   });
 
+  ventana.maximize();
   ventana.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   ventana.webContents.on("will-navigate", (event) => event.preventDefault());
   ventana.on("closed", () => {
@@ -59,6 +60,7 @@ if (!app.requestSingleInstanceLock()) {
     if (ventana) {
       ventana.show();
       if (ventana.isMinimized()) ventana.restore();
+      ventana.maximize();
       ventana.focus();
     }
   });
